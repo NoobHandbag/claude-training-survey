@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<title>Claude training · quick survey</title>
+<meta name="description" content="10 taps so Dan can pitch the Claude training at your level.">
+<meta name="theme-color" content="#120f1f">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✳️</text></svg>">
+<style>
+:root{--bg:#120f1f;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--text:#f6f3ff;--muted:#b9b2d6;--accent:#ff7a59;--accent2:#ffb36b;--accent3:#8f7cff;--ok:#5be3a9}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;z-index:0;animation:float 18s ease-in-out infinite alternate}
+.b1{width:420px;height:420px;background:#ff7a59;top:-120px;left:-120px}
+.b2{width:380px;height:380px;background:#8f7cff;bottom:-140px;right:-100px;animation-delay:-6s}
+.b3{width:260px;height:260px;background:#ffb36b;top:40%;left:60%;opacity:.25;animation-delay:-11s}
+@keyframes float{0%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,30px) scale(1.08)}100%{transform:translate(-30px,50px) scale(.95)}}
+.top{position:fixed;top:0;left:0;right:0;z-index:5;padding:14px 18px calc(10px);display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));background-size:200% 100%;animation:shine 3s linear infinite;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes shine{to{background-position:-200% 0}}
+.count{font-size:13px;color:var(--muted);min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.back{background:none;border:1px solid var(--line);color:var(--muted);border-radius:99px;width:36px;height:36px;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+.back.on{opacity:1;pointer-events:auto}
+main{position:relative;z-index:1;min-height:100%;display:flex;align-items:center;justify-content:center;padding:76px 18px 40px}
+.stage{width:100%;max-width:560px;position:relative}
+.screen{animation:inR .55s cubic-bezier(.2,.8,.2,1) both}
+.screen.outL{animation:outL .32s ease-in both}
+.screen.outR{animation:outR .32s ease-in both}
+.screen.inL{animation:inL .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes inR{from{opacity:0;transform:translateX(60px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-60px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes outL{to{opacity:0;transform:translateX(-60px) scale(.98)}}
+@keyframes outR{to{opacity:0;transform:translateX(60px) scale(.98)}}
+.kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);margin:0 0 10px}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
+h2{font-size:clamp(24px,6vw,34px);line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:17px;line-height:1.45;margin:0 0 26px}
+.emoji{font-size:44px;display:inline-block;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-6deg)}}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:17px;cursor:pointer;backdrop-filter:blur(8px);transition:transform .15s,border-color .2s,background .2s;opacity:0;animation:pop .45s cubic-bezier(.2,.8,.2,1) forwards}
+.opt:hover{border-color:rgba(255,255,255,.35);transform:translateY(-1px)}
+.opt:active{transform:scale(.98)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:linear-gradient(135deg,rgba(255,122,89,.25),rgba(143,124,255,.18));animation:picked .4s ease}
+.opt.sel .k{background:var(--accent);color:#1a1020;border-color:var(--accent)}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes picked{40%{transform:scale(1.03)}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.chip{padding:12px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;cursor:pointer;opacity:0;animation:pop .45s cubic-bezier(.2,.8,.2,1) forwards;transition:background .2s,border-color .2s}
+.chip.sel{background:var(--accent);border-color:var(--accent);color:#1a1020;font-weight:600}
+input[type=text]{width:100%;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--text);font-size:18px;outline:none;transition:border-color .2s,box-shadow .2s}
+input[type=text]:focus{border-color:var(--accent2);box-shadow:0 0 0 4px rgba(255,179,107,.18)}
+input::placeholder{color:#8c84ab}
+.hint{font-size:13px;color:var(--muted);margin:8px 2px 0;display:flex;justify-content:space-between}
+.cta{margin-top:22px;display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border:0;border-radius:99px;font-size:17px;font-weight:650;color:#1a1020;background:linear-gradient(135deg,var(--accent),var(--accent2));cursor:pointer;box-shadow:0 10px 30px rgba(255,122,89,.35);transition:transform .15s,opacity .2s}
+.cta:hover{transform:translateY(-2px)}
+.cta:active{transform:scale(.97)}
+.cta[disabled]{opacity:.4;cursor:not-allowed;transform:none}
+.cta .arrow{transition:transform .2s}
+.cta:hover .arrow{transform:translateX(4px)}
+.err{color:#ff9b9b;font-size:14px;margin-top:12px;min-height:18px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.tier{display:inline-block;margin:6px 0 18px;padding:8px 16px;border-radius:99px;background:linear-gradient(135deg,rgba(91,227,169,.25),rgba(143,124,255,.25));border:1px solid rgba(91,227,169,.5);font-weight:650}
+.meta{color:var(--muted);font-size:15px;line-height:1.5}
+.spin{width:18px;height:18px;border:2px solid rgba(26,16,32,.35);border-top-color:#1a1020;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:10}
+footer{position:fixed;bottom:10px;left:0;right:0;text-align:center;font-size:12px;color:#7d769b;z-index:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.opt,.chip{opacity:1}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="top"><button class="back" id="back" aria-label="Back">←</button><div class="bar"><div class="fill" id="fill"></div></div><div class="count" id="count"></div></div>
+<main><div class="stage" id="stage"></div></main>
+<canvas id="confetti"></canvas>
+<footer>Answers go to Dan only. No spam, no tracking.</footer>
+<script>
+const SB_URL = "https://imszbjeyplaiovylhkgl.supabase.co/rest/v1/training_survey_responses";
+const SB_KEY = "sb_publishable_DP66FFObEGagJknhGOz8xw_8KO8WIgD";
+const Q = [
+ {id:"plan", e:"💳", t:"Your Claude plan?", s:"No judgement. Well, a little.", o:["Free, and proud","Pro","Max or Ultra, bye savings","Work seat"]},
+ {id:"laptop", e:"💻", t:"Your laptop?", s:"So Dan brings the right cheat sheet.", o:["Mac","Windows","Other, brave"], v:["mac","windows","other"]},
+ {id:"claude_code", e:"⌨️", t:"Claude Code?", s:"Be honest, Claude can tell.", o:["Never heard of it","Know it, never used it","Used it once","Use it regularly"]},
+ {id:"connectors", e:"🔌", t:"Connectors?", s:"Gmail, Drive, Calendar inside Claude.", o:["What are those?","I know what they are","I use one or two","Essential to my life"]},
+ {id:"skills_plugins", e:"🧩", t:"Skills and plugins?", s:"Claude's little superpowers.", o:["Sounds like a video game","Heard of them","Installed a few","I write my own"]},
+ {id:"github", e:"🐙", t:"GitHub?", s:"The octopus one.", o:["Never heard of it, you speak gibberish","Know it, never use it","Account, commit sometimes","I push to main on Fridays"]},
+ {id:"terminal", e:"🖤", t:"The terminal?", s:"The black window with the blinking line.", o:["Black box of doom","I can paste commands","Comfortable","I live in it"]},
+ {id:"db_supabase", e:"🗄️", t:"Supabase or databases?", s:"Where apps keep their stuff.", o:["Is that a spreadsheet?","Heard the name","Built a table or two","RLS is my love language"]},
+ {id:"artifacts", e:"✨", t:"Claude artifacts?", s:"The mini apps Claude builds in chat.", o:["What's an artifact?","Seen one, made none","Built a few","Shipped one to friends"]},
+];
+const APPS = [["todo","✅ To-do"],["trip","✈️ Trip planner"],["whiteboard","🖍️ Whiteboard"],["tracker","📈 Tracker"],["surprise","🎲 Surprise me"]];
+const TOTAL = Q.length + 2; // name + 9 + app
+const A = {}; let name = ""; let step = 0; let dir = 1; let busy = false;
+const stage = document.getElementById("stage"), fill = document.getElementById("fill"), count = document.getElementById("count"), back = document.getElementById("back");
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function progress(){const p = step===0?0:Math.min(step,TOTAL)/TOTAL; fill.style.width=(p*100)+"%"; count.textContent = step>=2&&step<=TOTAL? (step-1)+"/10" : ""; back.classList.toggle("on", step>0 && step<=TOTAL && !busy);}
+function show(html, after){
+  const old = stage.firstElementChild;
+  const put = ()=>{stage.innerHTML='<div class="screen '+(dir<0?'inL':'')+'">'+html+'</div>'; progress(); after&&after(); window.scrollTo({top:0,behavior:"smooth"});};
+  if(old){old.classList.add(dir<0?"outR":"outL"); setTimeout(put, 280);} else put();
+}
+function go(n){dir = n>step?1:-1; step=n; render();}
+function render(){
+  if(step===0) return show('<div class="emoji">👋</div><p class="kicker">Claude training · Wed 16 Dec · 3–5pm</p><h1>Ten taps.<br>Three minutes.<br>Zero homework.</h1><p class="sub">Tell Dan where you are, so the session is neither baby talk nor rocket science.</p><button class="cta" id="start">Let’s go <span class="arrow">→</span></button>', ()=>{document.getElementById("start").onclick=()=>go(1)});
+  if(step===1) return show('<div class="emoji">🙋</div><p class="kicker">First things first</p><h2>What do your friends call you?</h2><p class="sub">First name is plenty.</p><input type="text" id="nm" maxlength="40" placeholder="e.g. Gianluca" autocomplete="given-name" value="'+esc(name)+'"><div class="err" id="err"></div><button class="cta" id="nx" '+(name.trim()?'':'disabled')+'>Next <span class="arrow">→</span></button>', ()=>{
+    const i=document.getElementById("nm"), b=document.getElementById("nx");
+    setTimeout(()=>i.focus(), 350);
+    i.oninput=()=>{name=i.value; b.disabled=!name.trim();};
+    const next=()=>{ if(!name.trim()){i.classList.add("shake"); setTimeout(()=>i.classList.remove("shake"),400); return;} name=name.trim(); go(2); };
+    i.onkeydown=e=>{if(e.key==="Enter") next();}; b.onclick=next;
+  });
+  if(step>=2 && step<=Q.length+1){
+    const q=Q[step-2];
+    const opts=q.o.map((t,i)=>'<button class="opt'+(A[q.id]===i?' sel':'')+'" data-i="'+i+'" style="animation-delay:'+(80+i*70)+'ms"><span class="k">'+"ABCD"[i]+'</span><span>'+esc(t)+'</span></button>').join("");
+    return show('<div class="emoji">'+q.e+'</div><p class="kicker">Question '+(step-1)+' of 10</p><h2>'+esc(q.t)+'</h2><p class="sub">'+esc(q.s)+'</p><div class="opts">'+opts+'</div>', ()=>{
+      const btns=[...stage.querySelectorAll(".opt")];
+      const pick=i=>{ if(busy) return; A[q.id]=i; btns.forEach(b=>b.classList.toggle("sel", +b.dataset.i===i)); busy=true; setTimeout(()=>{busy=false; go(step+1);}, 380); };
+      btns.forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+      document.onkeydown=e=>{const k=e.key.toUpperCase(); const i="ABCD".indexOf(k); const n=parseInt(e.key,10)-1; const j=i>=0?i:n; if(j>=0&&j<q.o.length&&step>=2&&step<=Q.length+1) pick(j);};
+    });
+  }
+  if(step===Q.length+2){
+    document.onkeydown=null;
+    const chips=APPS.map((a,i)=>'<button class="chip'+(A.app_pick===a[0]?' sel':'')+'" data-v="'+a[0]+'" style="animation-delay:'+(80+i*60)+'ms">'+a[1]+'</button>').join("");
+    return show('<div class="emoji">🛠️</div><p class="kicker">Question 10 of 10</p><h2>The app you’d build in 2 hours?</h2><p class="sub">Pick one. Add a line if you already have a dream.</p><div class="chips">'+chips+'</div><input type="text" id="idea" maxlength="140" placeholder="Optional: a tracker for my padel scores…" value="'+esc(A.app_idea||"")+'"><div class="hint"><span>One line is perfect</span><span id="cc">0/140</span></div><div class="err" id="err"></div><button class="cta" id="send" '+(A.app_pick?'':'disabled')+'>Send it to Dan <span class="arrow">🚀</span></button>', ()=>{
+      const send=document.getElementById("send"), idea=document.getElementById("idea"), cc=document.getElementById("cc");
+      const upd=()=>{cc.textContent=idea.value.length+"/140"}; upd();
+      idea.oninput=()=>{A.app_idea=idea.value; upd();};
+      stage.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{A.app_pick=c.dataset.v; stage.querySelectorAll(".chip").forEach(x=>x.classList.toggle("sel",x===c)); send.disabled=false;});
+      send.onclick=submit;
+    });
+  }
+}
+async function submit(){
+  const send=document.getElementById("send"), err=document.getElementById("err");
+  if(busy) return; busy=true; progress();
+  send.disabled=true; send.innerHTML='<span class="spin"></span> Sending…'; err.textContent="";
+  const lv=["mac","windows","other"];
+  const body={first_name:name.slice(0,40), plan:A.plan, laptop:lv[A.laptop], claude_code:A.claude_code, connectors:A.connectors, skills_plugins:A.skills_plugins, github:A.github, terminal:A.terminal, db_supabase:A.db_supabase, artifacts:A.artifacts, app_pick:A.app_pick, app_idea:(A.app_idea||"").trim().slice(0,140)||null};
+  try{
+    const r=await fetch(SB_URL,{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(body)});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    busy=false; thanks(body);
+  }catch(e){
+    busy=false; progress();
+    send.disabled=false; send.innerHTML='Try again <span class="arrow">↻</span>';
+    err.textContent="Hmm, that didn’t go through. Check your connection and tap again.";
+    send.classList.add("shake"); setTimeout(()=>send.classList.remove("shake"),400);
+  }
+}
+function thanks(b){
+  const level=b.claude_code+b.connectors+b.github+b.db_supabase+b.artifacts;
+  const t = level<6 ? ["🌱 Fresh sprout","Perfect. We start from the very top, and you still leave with a live app."] : level<=10 ? ["🔧 Builder","Nice. You know the pieces; on Wednesday we wire them together."] : ["🚀 Certified pro","Dangerous. Expect bonus missions, and maybe a mic."];
+  dir=1; step=TOTAL+1; fill.style.width="100%"; count.textContent="10/10"; back.classList.remove("on");
+  show('<div class="emoji">🎉</div><p class="kicker">Done, '+esc(b.first_name)+'!</p><h1>Thanks a ton.</h1><div class="tier">'+t[0]+'</div><p class="sub">'+t[1]+'</p><p class="meta">See you Wednesday 16 Dec, 3–5pm London time. Bring your laptop, your Claude Pro login and one silly app idea.</p>', confetti);
+}
+back.onclick=()=>{ if(step>1 && !busy) go(step-1); else if(step===1) go(0); };
+function confetti(){
+  const c=document.getElementById("confetti"), x=c.getContext("2d"); const W=c.width=innerWidth*devicePixelRatio, H=c.height=innerHeight*devicePixelRatio; c.style.width=innerWidth+"px"; c.style.height=innerHeight+"px";
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cols=["#ff7a59","#ffb36b","#8f7cff","#5be3a9","#f6f3ff"]; const P=[...Array(160)].map(()=>({x:W/2,y:H*0.35,vx:(Math.random()-.5)*26*devicePixelRatio,vy:(Math.random()*-22-6)*devicePixelRatio,r:(Math.random()*6+4)*devicePixelRatio,c:cols[Math.random()*cols.length|0],a:Math.random()*6,s:(Math.random()-.5)*.3}));
+  let f=0; (function tick(){ x.clearRect(0,0,W,H); P.forEach(p=>{p.vy+=.6*devicePixelRatio; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.a+=p.s; x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.fillStyle=p.c; x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); x.restore();}); if(++f<240) requestAnimationFrame(tick); else x.clearRect(0,0,W,H); })();
+}
+render();
+</script>
+</body>
+</html>
